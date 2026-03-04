@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Distributive Property Builder</title>
+
+<style>
+
+body{
+font-family: Arial, sans-serif;
+background:#0f172a;
+color:white;
+margin:0;
+padding:30px;
+}
+
+.container{
+max-width:1100px;
+margin:auto;
+display:grid;
+grid-template-columns:1.2fr .8fr;
+gap:20px;
+}
+
+.card{
+background:#1e293b;
+padding:18px;
+border-radius:12px;
+}
+
+h1{
+margin-top:0;
+}
+
+.problem{
+font-size:26px;
+margin-bottom:15px;
+}
+
+textarea{
+width:100%;
+height:220px;
+font-size:16px;
+padding:10px;
+border-radius:8px;
+border:none;
+margin-top:10px;
+}
+
+.buttons{
+display:flex;
+flex-wrap:wrap;
+gap:8px;
+}
+
+button{
+padding:8px 12px;
+border-radius:8px;
+border:none;
+background:#334155;
+color:white;
+cursor:pointer;
+}
+
+button:hover{
+background:#475569;
+}
+
+.section{
+margin-bottom:18px;
+}
+
+.section h3{
+margin:0 0 10px 0;
+font-size:15px;
+color:#94a3b8;
+}
+
+.controls{
+margin-top:10px;
+display:flex;
+gap:10px;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>Distributive Property Activity</h1>
+
+<div class="container">
+
+<div class="card">
+
+<div class="problem">
+Solve the equation: <b>6(5x + 8) = 258</b>
+</div>
+
+<textarea id="workBox" placeholder="Click buttons to build your solution steps..."></textarea>
+
+<div class="controls">
+<button onclick="copyText()">Copy</button>
+<button onclick="undo()">Undo</button>
+<button onclick="clearBox()">Clear</button>
+</div>
+
+</div>
+
+<div class="card">
+
+<div class="section">
+<h3>Math Symbols</h3>
+
+<div class="buttons">
+<button onclick="insert('+')">+</button>
+<button onclick="insert('-')">−</button>
+<button onclick="insert('×')">×</button>
+<button onclick="insert('÷')">÷</button>
+<button onclick="insert('=')">=</button>
+<button onclick="insert('(')">(</button>
+<button onclick="insert(')')">)</button>
+<button onclick="insert('^')">^</button>
+<button onclick="insert('√')">√</button>
+<button onclick="insert('π')">π</button>
+<button onclick="insert('| |')">| |</button>
+</div>
+</div>
+
+<div class="section">
+<h3>Distributive Property Steps</h3>
+
+<div class="buttons">
+<button onclick="insert('Distribute')">Distribute</button>
+<button onclick="insert('Rewrite')">Rewrite</button>
+<button onclick="insert('Combine like terms')">Combine like terms</button>
+<button onclick="insert('Simplify')">Simplify</button>
+<button onclick="insert('Check')">Check</button>
+</div>
+</div>
+
+<div class="section">
+<h3>Solving Moves</h3>
+
+<div class="buttons">
+<button onclick="insert('Isolate the variable')">Isolate the variable</button>
+<button onclick="insert('Use inverse operations')">Use inverse operations</button>
+<button onclick="insert('Subtract from both sides')">Subtract from both sides</button>
+<button onclick="insert('Add to both sides')">Add to both sides</button>
+<button onclick="insert('Divide both sides by')">Divide both sides by</button>
+<button onclick="insert('Multiply both sides by')">Multiply both sides by</button>
+<button onclick="insert('Balance principle')">Balance principle</button>
+</div>
+</div>
+
+<div class="section">
+<h3>Key Vocabulary</h3>
+
+<div class="buttons">
+<button onclick="insert('distribute')">distribute</button>
+<button onclick="insert('isolate')">isolate</button>
+<button onclick="insert('balance principle')">balance principle</button>
+<button onclick="insert('combine like terms')">combine like terms</button>
+<button onclick="insert('inverse operations')">inverse operations</button>
+<button onclick="insert('coefficient')">coefficient</button>
+<button onclick="insert('constant')">constant</button>
+<button onclick="insert('variable')">variable</button>
+<button onclick="insert('expression')">expression</button>
+<button onclick="insert('equation')">equation</button>
+</div>
+</div>
+
+</div>
+</div>
+
+<script>
+
+const box = document.getElementById("workBox")
+let history = []
+
+function insert(text){
+
+history.push(box.value)
+
+box.value += text + " "
+box.focus()
+
+}
+
+function undo(){
+
+if(history.length > 0){
+box.value = history.pop()
+}
+
+}
+
+function clearBox(){
+
+history.push(box.value)
+box.value = ""
+
+}
+
+function copyText(){
+
+navigator.clipboard.writeText(box.value)
+
+}
+
+</script>
+
+</body>
+</html>
